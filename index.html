@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AcademiaFlow AI | B2B Academia CRM System</title>
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="AI-Powered B2B CRM for managing academic outreach, partnerships, and sales pipelines.">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <!-- Sparkles/Academic SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <span class="logo-text">AcademiaFlow <span style="font-weight:300; font-size:0.85rem; letter-spacing:0.5px; display:block; color:var(--text-muted);">AI PARTNERSHIP CRM</span></span>
+      </div>
+
+      <nav style="flex: 1;">
+        <ul class="nav-menu">
+          <li class="nav-item active">
+            <a href="#" class="nav-link" data-tab="dashboard">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
+              </svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="leads">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+              </svg>
+              <span>Institution Leads</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="tasks">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+              <span>Follow-Ups</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" data-tab="logs">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>Automation Logs</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <span class="user-name">Administrator</span>
+            <span class="user-role">Sales Ops Lead</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      
+      <!-- Content Header -->
+      <header class="content-header">
+        <div class="page-title-container">
+          <h1 class="page-title" id="main-page-title">Sales Operations Dashboard</h1>
+          <p class="page-subtitle" id="main-page-subtitle">Track outreach KPIs, pipeline conversions, and AI insights.</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" id="btn-add-lead">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+            Add Institution
+          </button>
+          
+          <button class="notification-btn" title="View alerts">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <div class="notification-badge"></div>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="dashboard-tab" class="tab-section active">
+        <!-- KPI Cards Grid -->
+        <div class="kpi-grid">
+          
+          <!-- KPI 1 -->
+          <div class="panel kpi-card">
+            <div class="kpi-icon-container blue">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-.778.099-1.533.284-2.253" />
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Institutions Contacted</span>
+              <span class="kpi-value" id="kpi-total-contacted">0</span>
+              <div class="kpi-trend positive">
+                <span>↑ 12%</span> <span style="color: var(--text-muted)">vs last month</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="panel kpi-card">
+            <div class="kpi-icon-container purple">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Active Partnership Leads</span>
+              <span class="kpi-value" id="kpi-active-leads">0</span>
+              <div class="kpi-trend positive">
+                <span>↑ 8%</span> <span style="color: var(--text-muted)">active outreach</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="panel kpi-card">
+            <div class="kpi-icon-container amber">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Meetings Scheduled</span>
+              <span class="kpi-value" id="kpi-meetings-scheduled">0</span>
+              <div class="kpi-trend positive">
+                <span>↑ 4 new</span> <span style="color: var(--text-muted)">scheduled this week</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 4 -->
+          <div class="panel kpi-card">
+            <div class="kpi-icon-container emerald">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.125 2.25h3.75a2.25 2.25 0 012.25 2.25v.75m-8.25-3h8.25m-8.25 0a2.25 2.25 0 00-2.25 2.25v.75m8.25-3V5.25m-8.25 0h8.25m-8.25 0v1.5c0 .621.504 1.125 1.125 1.125h6m-7.125-1.125a1.125 1.125 0 00-1.125 1.125v1.5a1.125 1.125 0 001.125 1.125h7.5A1.125 1.125 0 0018 7.875V6.375a1.125 1.125 0 00-1.125-1.125H12.75M9 10.5h.008v.008H9V10.5zm0 2.25h.008v.008H9V12.75zm0 2.25h.008v.008H9V15zm3-4.5h.008v.008H12V10.5zm0 2.25h.008v.008H12V12.75zm0 2.25h.008v.008H12V15zm3-4.5h.008v.008H15V10.5zm0 2.25h.008v.008H15V12.75zm0 2.25h.008v.008H15V15z" />
+              </svg>
+            </div>
+            <div class="kpi-info">
+              <span class="kpi-label">Conversion Rate</span>
+              <span class="kpi-value" id="kpi-conversion-rate">0%</span>
+              <div class="kpi-trend neutral">
+                <span>- baseline</span> <span style="color: var(--text-muted)">closed / total</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+        <!-- Charts Grid Section -->
+        <div class="dashboard-details-grid">
+          
+          <!-- Pipeline Stages Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Active Sales Pipeline Stages</h2>
+              <span style="font-size:0.8rem; color:var(--text-muted);">Lead Counts per Stage</span>
+            </div>
+            <div class="pipeline-container" id="pipeline-visualization">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Academic Interests Distribution -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">Partnership Program Interest</h2>
+            </div>
+            <div class="distribution-chart-wrapper">
+              <div class="donut-graphic">
+                <svg width="130" height="130" viewBox="0 0 130 130" id="donut-svg">
+                  <!-- Rendered dynamically -->
+                </svg>
+                <div class="donut-center">
+                  <div class="donut-center-val" id="donut-center-value">0</div>
+                  <div class="donut-center-lbl">Total Leads</div>
+                </div>
+              </div>
+              <div class="donut-legend" id="donut-chart-legend">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- TAB 2: LEADS -->
+      <section id="leads-tab" class="tab-section">
+        
+        <!-- Filters Toolbar -->
+        <div class="toolbar">
+          <div class="filter-group">
+            
+            <div class="search-box">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input type="text" placeholder="Search college, location..." id="search-leads-input">
+            </div>
+
+            <div style="display:flex; align-items:center; gap:0.5rem">
+              <span class="filter-label">Status:</span>
+              <select class="select-custom" id="filter-status-select">
+                <option value="All">All Statuses</option>
+                <option value="New Lead">New Lead</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Meeting Scheduled">Meeting Scheduled</option>
+                <option value="Proposal Sent">Proposal Sent</option>
+                <option value="Negotiation">Negotiation</option>
+                <option value="Closed">Closed</option>
+              </select>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:0.5rem">
+              <span class="filter-label">Priority:</span>
+              <select class="select-custom" id="filter-priority-select">
+                <option value="All">All Priorities</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Split Pane View -->
+        <div class="leads-split-view" id="leads-split-view">
+          
+          <!-- Left Table Panel -->
+          <div class="panel leads-table-container">
+            <table class="leads-table">
+              <thead>
+                <tr>
+                  <th>Institution Name & Loc</th>
+                  <th>Type</th>
+                  <th>Contact Person</th>
+                  <th>Enrollment</th>
+                  <th>Status</th>
+                  <th>Priority</th>
+                  <th>Quick Action</th>
+                </tr>
+              </thead>
+              <tbody id="leads-table-body">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Right Detail & AI Panel Drawer -->
+          <div class="panel detail-drawer" id="detail-drawer">
+            <div class="drawer-header">
+              <div class="drawer-title-group">
+                <h2 class="drawer-title" id="drawer-lead-name">Institution Name</h2>
+                <span class="drawer-subtitle" id="drawer-lead-type">Type of Institute</span>
+              </div>
+              <div style="display:flex; align-items:center; gap: 0.5rem">
+                <button class="close-btn" id="detail-drawer-close" title="Close Panel">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:20px;height:20px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex; gap: 0.5rem; flex-wrap: wrap;">
+              <span id="drawer-lead-status-badge" class="badge">Status</span>
+              <span id="drawer-lead-priority-badge" class="badge">Priority</span>
+            </div>
+
+            <!-- AI Intelligence Panel -->
+            <div class="ai-intelligence-panel">
+              <div class="ai-header">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l8.913-6.187M9.813 15.904L14.5 6.75M9.813 15.904L3 18.75M14.5 6.75L19.5 21M14.5 6.75L12 3m0 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                </svg>
+                <span>AI Lead Intelligence Engine</span>
+              </div>
+              
+              <div class="ai-grid">
+                <div class="priority-dial">
+                  <svg width="80" height="80" viewBox="0 0 80 80">
+                    <circle class="priority-dial-bg" cx="40" cy="40" r="28"></circle>
+                    <circle class="priority-dial-fill" id="priority-circle-fill" cx="40" cy="40" r="28" stroke-dasharray="0 176" stroke-dashoffset="0"></circle>
+                  </svg>
+                  <div class="priority-dial-text" id="drawer-ai-score-number">
+                    0
+                    <span>Score</span>
+                  </div>
+                </div>
+                <div class="ai-explanation" id="drawer-ai-explanation">
+                  AI is analyzing college parameter weights...
+                </div>
+              </div>
+
+              <div class="ai-box">
+                <div class="ai-box-title">Next Best Action</div>
+                <div class="ai-action-text" id="drawer-ai-action">AI Suggestion loading...</div>
+              </div>
+
+              <!-- Outreach Copywriter -->
+              <div class="ai-outreach-container">
+                <div class="ai-box-title">Personalized AI Outreach Email Draft</div>
+                <textarea class="ai-outreach-textarea" id="drawer-ai-outreach" readonly></textarea>
+                <div class="ai-actions-row">
+                  <button class="btn btn-secondary" id="btn-copy-outreach" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 01-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.25 2.25 0 00-2.25 2.25v1.5a2.25 2.25 0 002.25 2.25H15M9 15h.008v.008H9V15zm0 2.25h.008v.008H9v-.008zm0 2.25h.008v.008H9v-.008zm3-4.5h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zm0 2.25h.008v.008H12v-.008zm3-4.5h.008v.008H15V15zm0 2.25h.008v.008H15v-.008zm0 2.25h.008v.008H15v-.008z" /></svg>
+                    Copy
+                  </button>
+                  <button class="btn btn-primary" id="btn-send-outreach" style="padding: 0.4rem 0.8rem; font-size: 0.75rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:14px;height:14px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>
+                    Send Email
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Institution Data Grid -->
+            <div>
+              <h3 class="panel-title" style="font-size:0.95rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">Lead Metadata</h3>
+              <div class="detail-grid">
+                
+                <div class="detail-item">
+                  <span class="detail-label">Location</span>
+                  <span class="detail-value" id="lbl-location">-</span>
+                </div>
+                
+                <div class="detail-item">
+                  <span class="detail-label">Contact Person</span>
+                  <span class="detail-value" id="lbl-contact">-</span>
+                </div>
+                
+                <div class="detail-item">
+                  <span class="detail-label">Email Address</span>
+                  <span class="detail-value" id="lbl-email">-</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Phone</span>
+                  <span class="detail-value" id="lbl-phone">-</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Student Body</span>
+                  <span class="detail-value" id="lbl-strength">-</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Program Interest</span>
+                  <span class="detail-value" id="lbl-interest">-</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Lead Source</span>
+                  <span class="detail-value" id="lbl-source">-</span>
+                </div>
+
+                <div class="detail-item">
+                  <span class="detail-label">Sales Owner</span>
+                  <span class="detail-value" id="lbl-owner">-</span>
+                </div>
+
+              </div>
+              <div class="detail-item" style="margin-top:0.75rem">
+                <span class="detail-label">Internal Ops Notes</span>
+                <span class="detail-value" id="lbl-notes" style="font-weight: normal; color:var(--text-secondary); line-height: 1.4;">-</span>
+              </div>
+            </div>
+
+            <!-- Activity Logs Timeline for Lead -->
+            <div class="timeline-panel">
+              <h3 class="panel-title" style="font-size:0.95rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">Outreach Timeline History</h3>
+              <div class="timeline" id="drawer-lead-timeline">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 3: FOLLOW-UPS -->
+      <section id="tasks-tab" class="tab-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Pending Sales Activities & Follow-ups</h2>
+            <button class="btn btn-primary" id="btn-add-task">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+              Schedule Follow-up
+            </button>
+          </div>
+          <div class="tasks-list" id="tasks-list-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AUTOMATION LOGS -->
+      <section id="logs-tab" class="tab-section">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">System CRM Automation Events & Audit Logs</h2>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Real-time background workflows tracking</span>
+          </div>
+          <div class="timeline" id="logs-timeline-container" style="padding-top: 1rem;">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- MODAL: ADD INSTITUTION LEAD -->
+  <div class="modal-overlay" id="add-lead-modal-overlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Register New Institution Lead</h3>
+        <button class="close-btn" id="add-lead-modal-close" title="Close Modal">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="form-add-lead">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lead-name">Institution Name *</label>
+              <input type="text" class="form-control" id="lead-name" placeholder="e.g. GLA University" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-location">Location (City, State) *</label>
+              <input type="text" class="form-control" id="lead-location" placeholder="e.g. Mathura, UP" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lead-contact-name">Contact Person *</label>
+              <input type="text" class="form-control" id="lead-contact-name" placeholder="e.g. Dr. Rajiv Kumar" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-contact-title">Contact Designation</label>
+              <input type="text" class="form-control" id="lead-contact-title" placeholder="e.g. HOD Computer Science">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lead-email">Email Address *</label>
+              <input type="email" class="form-control" id="lead-email" placeholder="e.g. rajiv@gla.ac.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-phone">Phone Number *</label>
+              <input type="tel" class="form-control" id="lead-phone" placeholder="e.g. +91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lead-type">Institution Type *</label>
+              <select class="form-control" id="lead-type" required>
+                <option value="Private University">Private University</option>
+                <option value="Deemed University">Deemed University</option>
+                <option value="State University">State University</option>
+                <option value="Private Engineering College">Private Engineering College</option>
+                <option value="Government Aided College">Government Aided College</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-strength">Student Body Strength *</label>
+              <input type="number" class="form-control" id="lead-strength" placeholder="e.g. 5000" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="lead-interest">Program Interest *</label>
+              <select class="form-control" id="lead-interest" required>
+                <option value="AI & ML Technical Training">AI & ML Technical Training</option>
+                <option value="Full-Stack Web Dev Bootcamps">Full-Stack Web Dev Bootcamps</option>
+                <option value="Cloud Computing Initiatives">Cloud Computing Initiatives</option>
+                <option value="Faculty Development Workshops">Faculty Development Workshops</option>
+                <option value="Workshops">Short Technical Workshops</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-source">Lead Source *</label>
+              <select class="form-control" id="lead-source" required>
+                <option value="Website Form">Website Form</option>
+                <option value="LinkedIn Outreach">LinkedIn Outreach</option>
+                <option value="Partner Referral">Partner Referral</option>
+                <option value="HigherEd Summit 2026">HigherEd Summit 2026</option>
+                <option value="Cold Outreach">Cold Outreach</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid full-width">
+            <div class="form-group">
+              <label class="form-label" for="lead-owner">Assigned Sales Owner</label>
+              <select class="form-control" id="lead-owner">
+                <!-- Hydrated via JS -->
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="lead-notes">Internal Outreach Notes</label>
+              <textarea class="form-control" id="lead-notes" placeholder="Enter context on initial communications, budget limits, VC directives..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-lead">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Lead & Run AI Analysis</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SCHEDULE TASK -->
+  <div class="modal-overlay" id="add-task-modal-overlay">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Schedule Follow-up Activity</h3>
+        <button class="close-btn" id="add-task-modal-close" title="Close Modal">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="form-add-task">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="task-lead-select">Linked Institution *</label>
+            <select class="form-control" id="task-lead-select" required>
+              <!-- Hydrated via JS -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="task-title">Follow-up Task Title *</label>
+            <input type="text" class="form-control" id="task-title" placeholder="e.g. Email revised syllabus" required>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="task-due-date">Due Date *</label>
+              <input type="date" class="form-control" id="task-due-date" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="task-owner-select">Assignee *</label>
+              <select class="form-control" id="task-owner-select" required>
+                <!-- Hydrated via JS -->
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="task-notes">Description / Notes</label>
+            <textarea class="form-control" id="task-notes" placeholder="Enter key points to cover during the outreach..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-task">Cancel</button>
+          <button type="submit" class="btn btn-primary">Schedule Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="mockData.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
